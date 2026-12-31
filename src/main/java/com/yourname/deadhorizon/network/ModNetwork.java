@@ -1,0 +1,27 @@
+package com.yourname.deadhorizon.network;
+
+import com.yourname.deadhorizon.DeadHorizon;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+public final class ModNetwork {
+    private static final String VERSION = "1";
+
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            DeadHorizon.id("main"), () -> VERSION, VERSION::equals, VERSION::equals);
+
+    /** Packets are added here from Phase 2 on, each with its own id. */
+    public static void register() {
+        DeadHorizon.LOGGER.debug("Network channel ready");
+    }
+
+    public static void toServer(Object packet) {
+        CHANNEL.sendToServer(packet);
+    }
+
+    public static void toPlayer(ServerPlayer player, Object packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+}
