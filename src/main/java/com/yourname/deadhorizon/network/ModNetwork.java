@@ -14,7 +14,11 @@ public final class ModNetwork {
 
     /** Packets are added here from Phase 2 on, each with its own id. */
     public static void register() {
-        DeadHorizon.LOGGER.debug("Network channel ready");
+        CHANNEL.messageBuilder(ReloadPacket.class, 0, net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER)
+                .encoder((packet, buf) -> {})
+                .decoder(buf -> new ReloadPacket())
+                .consumerMainThread(ReloadPacket::handle)
+                .add();
     }
 
     public static void toServer(Object packet) {
