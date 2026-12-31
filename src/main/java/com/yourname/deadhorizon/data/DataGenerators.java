@@ -37,6 +37,11 @@ public final class DataGenerators {
         protected void addTranslations() {
             add("itemGroup.deadhorizon", "Dead Horizon");
             add(ModItems.SCRAP_METAL.get(), "Scrap Metal");
+            add(ModItems.BANDAGE.get(), "Bandage");
+            add(ModItems.ANTIBIOTICS.get(), "Antibiotics");
+            add("effect.deadhorizon.bleeding", "Bleeding");
+            add("effect.deadhorizon.infection", "Infection");
+            add("message.deadhorizon.thirst", "Thirst: %s/100. Drink a water bottle.");
         }
     }
 
@@ -47,9 +52,10 @@ public final class DataGenerators {
 
         @Override
         protected void registerModels() {
-            // Borrows a vanilla texture until you draw your own.
-            withExistingParent("scrap_metal", mcLoc("item/generated"))
-                    .texture("layer0", mcLoc("item/iron_nugget"));
+            for (String name : new String[]{"scrap_metal", "bandage", "antibiotics"}) {
+                withExistingParent(name, mcLoc("item/generated"))
+                        .texture("layer0", modLoc("item/" + name));
+            }
         }
     }
 
@@ -63,6 +69,14 @@ public final class DataGenerators {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SCRAP_METAL.get())
                     .requires(Items.IRON_NUGGET, 3)
                     .unlockedBy("has_iron_nugget", has(Items.IRON_NUGGET))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.BANDAGE.get(), 2)
+                    .requires(Items.STRING, 2).requires(Items.PAPER)
+                    .unlockedBy("has_string", has(Items.STRING))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.ANTIBIOTICS.get())
+                    .requires(Items.BROWN_MUSHROOM).requires(Items.SUGAR).requires(Items.GLASS_BOTTLE)
+                    .unlockedBy("has_mushroom", has(Items.BROWN_MUSHROOM))
                     .save(out);
         }
     }

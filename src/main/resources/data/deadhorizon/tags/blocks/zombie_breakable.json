@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "values": ["#minecraft:planks", "#minecraft:wooden_doors", "#minecraft:wooden_trapdoors",
+             "#minecraft:wooden_fences", "#forge:glass", "#forge:glass_panes",
+             "minecraft:dirt", "minecraft:grass_block", "minecraft:coarse_dirt"]
+}

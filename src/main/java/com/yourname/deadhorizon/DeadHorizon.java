@@ -25,6 +25,7 @@ public class DeadHorizon {
         ModEntities.ENTITIES.register(bus);
         ModSounds.SOUNDS.register(bus);
         ModTabs.TABS.register(bus);
+        ModEffects.EFFECTS.register(bus);
         bus.addListener(this::commonSetup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModConfigs.SPEC);
     }
