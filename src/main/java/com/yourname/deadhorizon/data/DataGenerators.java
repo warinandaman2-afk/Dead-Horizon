@@ -50,11 +50,17 @@ public final class DataGenerators {
             add(ModItems.MACHETE.get(), "Machete");
             add(ModItems.BASEBALL_BAT.get(), "Baseball Bat");
             add("message.deadhorizon.jammed", "Jammed! Press R");
-            add("message.deadhorizon.empty", "Empty! Press R");
+            add("message.deadhorizon.empty", "Empty!");
             add("message.deadhorizon.reloading", "Reloading...");
             add("key.deadhorizon.reload", "Reload");
             add("key.categories.deadhorizon", "Dead Horizon");
             add("entity.deadhorizon.bullet", "Bullet");
+            add(ModItems.REVOLVER.get(), "Revolver");
+            add(ModItems.SMG.get(), "SMG");
+            add(ModItems.AK47.get(), "AK-47");
+            add(ModItems.LMG.get(), "Light Machine Gun");
+            add(ModItems.AUTO_SHOTGUN.get(), "Auto Shotgun");
+            add(ModItems.SNIPER.get(), "Sniper Rifle");
             add("effect.deadhorizon.bleeding", "Bleeding");
             add("effect.deadhorizon.infection", "Infection");
             add("message.deadhorizon.thirst", "Thirst: %s/100. Drink a water bottle.");
@@ -71,9 +77,6 @@ public final class DataGenerators {
             for (String name : new String[]{"pistol_ammo", "rifle_ammo", "shotgun_shell"}) {
                 withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
             }
-            for (String name : new String[]{"pistol", "rifle", "shotgun", "crowbar", "fire_axe", "machete", "baseball_bat"}) {
-                withExistingParent(name, mcLoc("item/handheld")).texture("layer0", modLoc("item/" + name));
-            }
             for (String name : new String[]{"scrap_metal", "bandage", "antibiotics"}) {
                 withExistingParent(name, mcLoc("item/generated"))
                         .texture("layer0", modLoc("item/" + name));
@@ -88,6 +91,36 @@ public final class DataGenerators {
 
         @Override
         protected void buildRecipes(Consumer<FinishedRecipe> out) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.REVOLVER.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 3).requires(Items.IRON_INGOT)
+                    .requires(Items.GOLD_INGOT)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.SMG.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 3).requires(Items.IRON_INGOT)
+                    .requires(Items.REDSTONE)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.AK47.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 4).requires(Items.IRON_INGOT)
+                    .requires(Items.OAK_PLANKS)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.LMG.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 6).requires(Items.IRON_INGOT)
+                    .requires(Items.IRON_BLOCK)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.AUTO_SHOTGUN.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 5).requires(Items.IRON_INGOT)
+                    .requires(Items.PISTON)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.SNIPER.get())
+                    .requires(ModItems.SCRAP_METAL.get(), 5).requires(Items.IRON_INGOT)
+                    .requires(Items.SPYGLASS)
+                    .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
+                    .save(out);
             ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.PISTOL_AMMO.get(), 8).requires(Items.IRON_NUGGET).requires(Items.GUNPOWDER)
                     .unlockedBy("has_scrap", has(ModItems.SCRAP_METAL.get()))
                     .save(out);

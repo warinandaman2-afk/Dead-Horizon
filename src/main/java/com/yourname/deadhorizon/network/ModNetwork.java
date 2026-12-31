@@ -19,6 +19,11 @@ public final class ModNetwork {
                 .decoder(buf -> new ReloadPacket())
                 .consumerMainThread(ReloadPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(ShootPacket.class, 1, net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER)
+                .encoder((packet, buf) -> buf.writeBoolean(packet.aiming()))
+                .decoder(buf -> new ShootPacket(buf.readBoolean()))
+                .consumerMainThread(ShootPacket::handle)
+                .add();
     }
 
     public static void toServer(Object packet) {
