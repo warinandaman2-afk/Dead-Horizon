@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o deadhorizon_full.zip && cp -r deadhorizon/. .
+      - run: rm -rf src && unzip -oq deadhorizon_v2.zip && cp -r deadhorizon/. .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +13,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - run: gradle runData
-      - run: gradle build
+      - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
